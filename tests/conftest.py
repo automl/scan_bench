@@ -30,7 +30,7 @@ class _StubTabPFNRegressor:
         return np.full(X.shape[0], 0.5)
 
 class _StubModelVersion(Enum):
-    V2_5 = "v2.5"
+    V4 = "v4"
 
 
 class _StubXGBClassifier:
@@ -57,12 +57,12 @@ class _StubXGBClassifier:
         return None
 
 
-tabpfn_stub = types.ModuleType("tabpfn")
-tabpfn_stub.TabPFNRegressor = _StubTabPFNRegressor
-tabpfn_constants_stub = types.ModuleType("tabpfn.constants")
-tabpfn_constants_stub.ModelVersion = _StubModelVersion
-sys.modules.setdefault("tabpfn", tabpfn_stub)
-sys.modules.setdefault("tabpfn.constants", tabpfn_constants_stub)
+tabpfn_client_stub = types.ModuleType("tabpfn_client")
+tabpfn_client_stub.TabPFNRegressor = _StubTabPFNRegressor
+tabpfn_client_constants_stub = types.ModuleType("tabpfn_client.constants")
+tabpfn_client_constants_stub.ModelVersion = _StubModelVersion
+sys.modules.setdefault("tabpfn_client", tabpfn_client_stub)
+sys.modules.setdefault("tabpfn_client.constants", tabpfn_client_constants_stub)
 
 xgboost_stub = types.ModuleType("xgboost")
 xgboost_stub.XGBClassifier = _StubXGBClassifier
