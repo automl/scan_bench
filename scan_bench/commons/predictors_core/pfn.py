@@ -1,21 +1,15 @@
 import numpy as np
-from tabpfn_client import TabPFNRegressor
-from tabpfn_client.constants import ModelVersion
+from tabpfn import TabPFNRegressor
+from tabpfn.constants import ModelVersion
 from scan_bench.commons.predictors_core.surrogate import SurrogateModel
 
 
 class TabPFNModel(SurrogateModel):
-    """TabPFN v4 surrogate, served by the TabPFN cloud API via ``tabpfn_client``.
-
-    Authentication uses the ``TABPFN_TOKEN`` environment variable (or
-    ``tabpfn_client.set_access_token``). ``device`` is kept for API
-    compatibility only: inference runs on the server.
-    """
-
     def __init__(self, device: str = "cpu"):
         self.device = device
         self.model = TabPFNRegressor.create_default_for_version(
-                        ModelVersion.V4,
+                        ModelVersion.V3_5,
+                        device=device,
                         random_state=42,
                         ignore_pretraining_limits=True,
                         fit_mode="fit_with_cache",
